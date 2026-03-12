@@ -29,7 +29,7 @@ protected:
     int id;
 public:
     Observer(int observerId = 0) : id(observerId) {}
-    virtual void update(const std::string& message) = 0;
+    virtual void update(const string& message) = 0;
     virtual ~Observer() = default;
 };
 
@@ -37,8 +37,8 @@ class BookingObserver : public Observer {
 public:
     BookingObserver(int observerId = 0) : Observer(observerId) {}
     
-    void update(const std::string& message) override {
-        std::cout << "[Observer " << id << "] Booking notification: " << message << std::endl;
+    void update(const string& message) override {
+        cout << "[Observer " << id << "] Booking notification: " << message << endl;
     }
 };
 
@@ -73,7 +73,7 @@ BookingConfig* BookingConfig::instance = nullptr;
 
 class BookingFacade {
 private:
-    std::vector<Observer*> observers;
+    vector<Observer*> observers;
     PricingStrategy* pricingStrategy;
     
 public:
@@ -84,7 +84,7 @@ public:
     }
     
     void removeObserver(Observer* observer) {
-        observers.erase(std::remove(observers.begin(), observers.end(), observer), observers.end());
+        observers.erase(remove(observers.begin(), observers.end(), observer), observers.end());
     }
     
     void setPricingStrategy(PricingStrategy* strategy) {
@@ -94,8 +94,7 @@ public:
         }
     }
     
-    void bookRoom(const std::string& guestName, int roomNumber, double basePrice, 
-                  PricingStrategy* strategy) {
+    void bookRoom(const string& guestName, int roomNumber, double basePrice, PricingStrategy* strategy) {
         PricingStrategy* previousStrategy = pricingStrategy;
 
         pricingStrategy = strategy;
@@ -103,9 +102,7 @@ public:
         BookingConfig* config = BookingConfig::getInstance();
         double finalPrice = pricingStrategy->calculatePrice(basePrice) * config->getPriceMultiplier();
         
-        std::string message = "Client " + guestName + " booked room " + 
-                             std::to_string(roomNumber) + " at price " + 
-                             std::to_string(finalPrice) + " rubles.";
+        string message = "Client " + guestName + " booked room " + to_string(roomNumber) + " at price " + to_string(finalPrice) + " rubles.";
         
         for (Observer* observer : observers) {
             observer->update(message);
@@ -119,7 +116,7 @@ public:
 
 int main() {
     // Инициализация конфигурации
-    BookingConfig::getInstance()->setPriceMultiplier(1.1);
+    BookingConfig::getInstance()->setPriceMultiplier(1.2);
     
     // Создание стратегий ценообразования
     RegularPricing regularPricing;
